@@ -1,0 +1,44 @@
+<div class="ticket-container">
+    <div class="header">
+        <h2>🚀 Panel de Incidencias</h2>
+        <span class="status-dot">Online</span>
+    </div>
+
+    <div class="card create-section">
+        <h3>Nuevo Ticket</h3>
+        <div class="form-group">
+            <input type="text" [(ngModel)]="nuevoTicket.descripcion" placeholder="Describe el problema..."
+                class="input-desc">
+
+            <select [(ngModel)]="nuevoTicket.prioridad" class="input-select">
+                <option value="ALTA">🔴 ALTA</option>
+                <option value="MEDIA">🟡 MEDIA</option>
+                <option value="BAJA">🟢 BAJA</option>
+            </select>
+
+            <button (click)="guardarTicket()" class="btn-save">
+                Crear
+            </button>
+        </div>
+    </div>
+
+    <div class="tickets-list">
+        <h3>Tickets Activos</h3>
+
+        <div *ngIf="tickets.length === 0" class="empty-state">
+            <p>✅ No hay tickets urgentes pendientes.</p>
+        </div>
+
+        <div *ngFor="let t of tickets" class="ticket-item">
+            <div class="priority-badge" [class.high]="t.prioridad === 'ALTA'" [class.medium]="t.prioridad === 'MEDIA'"
+                [class.low]="t.prioridad === 'BAJA'">
+                {{ t.prioridad }}
+            </div>
+
+            <div class="ticket-info">
+                <span class="ticket-desc">{{ t.descripcion }}</span>
+                <span class="ticket-id">ID: {{ t.id }}</span>
+            </div>
+        </div>
+    </div>
+</div>
